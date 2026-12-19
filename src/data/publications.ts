@@ -1,3 +1,14 @@
+export const ongoingProjects = [
+  {
+    title: "Steering protein structure generation with experimental data",
+    description: "I use experimental measurements to steer protein structure generation toward conformations that agree with observed data."
+  },
+  {
+    title: "Developing genomic language models",
+    description: "I develop language models that learn representations of DNA sequences, with a focus on how they capture biological information across the genome."
+  }
+];
+
 export const publications = [
   {
     title: "ConforFlux: Particle-Guided Trunk Repulsion for Diverse Protein Conformations",

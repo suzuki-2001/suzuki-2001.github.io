@@ -1,0 +1,48 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  summary: string;
+}
+const { id, title, summary } = Astro.props;
+---
+
+<section id={id} class="max-w-4xl mx-auto px-6">
+  <details class="fold border-t border-border">
+    <summary class="grid grid-cols-[1fr_auto] sm:grid-cols-[1fr_auto_auto] items-center gap-x-3 sm:gap-x-6 gap-y-1 py-[1.35rem] cursor-pointer">
+      <h2 class="text-xl font-semibold tracking-tight text-navy">{title}</h2>
+      <span class="text-[13px] sm:text-sm text-slate">{summary}</span>
+      <span class="toggle col-start-2 row-start-1 row-span-2 sm:col-start-3 sm:row-span-1 grid place-items-center size-8 rounded-full bg-base-blue text-blue transition-colors" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M2 8h12" />
+          <path class="vertical" d="M8 2v12" />
+        </svg>
+      </span>
+    </summary>
+    <div class="pb-8"><slot /></div>
+  </details>
+</section>
+
+<style>
+  summary::-webkit-details-marker { display: none; }
+  .vertical { transform-origin: center; transition: transform 160ms; }
+  .fold[open] .vertical { transform: rotate(90deg); }
+  .fold[open] > summary h2, summary:hover h2 { color: var(--color-blue); }
+  .fold[open] > summary .toggle, summary:hover .toggle {
+    background: var(--color-blue);
+    color: var(--color-on-blue);
+  }
+</style>
+
+<script>
+  function openSection(hash: string) {
+    const fold = document.getElementById(hash.slice(1))?.querySelector<HTMLDetailsElement>(':scope > details');
+    if (fold) fold.open = true;
+  }
+
+  openSection(location.hash);
+  window.addEventListener('hashchange', () => openSection(location.hash));
+  document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', () => openSection(link.hash));
+  });
+</script>

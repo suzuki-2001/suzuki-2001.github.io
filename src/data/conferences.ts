@@ -19,7 +19,7 @@ export const conferences: Conference[] = [
     type: "Poster",
     location: "Sydney, Australia",
     date: "Dec 2026",
-    upcoming: true,
+    upcoming: false,
     presentations: [
       { title: "ConforFlux: Particle-Guided Trunk Repulsion for Diverse Protein Conformations" }
     ]
@@ -29,7 +29,7 @@ export const conferences: Conference[] = [
     type: "Oral / Poster",
     location: "Yokohama, Japan",
     date: "Dec 2026",
-    upcoming: true,
+    upcoming: false,
     presentations: [
       { title: "Generating diverse protein conformations by repulsion in the conditioning representation" }
     ]
@@ -39,7 +39,7 @@ export const conferences: Conference[] = [
     type: "Poster",
     location: "Busan, Korea",
     date: "Nov 2026",
-    upcoming: true,
+    upcoming: false,
     presentations: [
       { title: "Surfacing the alternative conformations latent in deep-learning protein structure predictors" }
     ]
@@ -49,7 +49,7 @@ export const conferences: Conference[] = [
     type: "Oral",
     location: "Tokyo, Japan",
     date: "Oct 2026",
-    upcoming: true,
+    upcoming: false,
     presentations: [
       { title: "Inference-time repulsion on trunk representations for sampling alternative protein conformations" }
     ]

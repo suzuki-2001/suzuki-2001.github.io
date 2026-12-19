@@ -4,32 +4,33 @@
 @import "tailwindcss";
 
 /* ============================================
-   ACADEMIC PORTFOLIO - Meta Research Inspired
+   Academic portfolio
    ============================================ */
 
 @theme {
   /* Base */
-  --color-base: #FFFFFF;
-  --color-base-alt: #F5F6F7;
-  --color-base-blue: #F0F7FF;
+  --color-base: #FAFBFD;
+  --color-base-alt: #F1F4F8;
+  --color-base-blue: #ECF2FB;
   --color-surface: #FFFFFF;
-  --color-border: #DCE0E5;
-  --color-border-light: #EEF0F2;
+  --color-on-blue: #FFFFFF;
+  --color-border: #DCE3ED;
+  --color-border-light: #EBF0F6;
 
   /* Text */
-  --color-navy: #1C2B33;
-  --color-navy-light: #2C3E50;
-  --color-slate: #606770;
-  --color-slate-light: #8A8D91;
+  --color-navy: #192D48;
+  --color-navy-light: #304766;
+  --color-slate: #475972;
+  --color-slate-light: #617087;
 
-  /* Accent — Meta blue */
-  --color-blue: #0064E0;
-  --color-blue-light: #1877F2;
-  --color-sky: #0EA5E9;
-  --color-sky-light: #38BDF8;
-  --color-gold: #C4902A;
-  --color-gold-light: #D4A843;
-  --color-green: #31A24C;
+  /* Accents */
+  --color-blue: #2856A3;
+  --color-blue-light: #19458C;
+  --color-sky: #5383BF;
+  --color-sky-light: #89B0DD;
+  --color-gold: #896521;
+  --color-gold-light: #C8AA70;
+  --color-green: #29765D;
 
   /* Fonts */
   --font-body: 'Inter', system-ui, sans-serif;
@@ -40,6 +41,29 @@
    ============================================ */
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 3.5rem;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-base: #0D1727;
+  --color-base-alt: #111E31;
+  --color-base-blue: #1C3251;
+  --color-surface: #152338;
+  --color-on-blue: #0D1727;
+  --color-border: #2D405B;
+  --color-border-light: #243650;
+  --color-navy: #EDF3FC;
+  --color-navy-light: #D6E3F4;
+  --color-slate: #C0CDE0;
+  --color-slate-light: #9CAFC9;
+  --color-blue: #91BCFF;
+  --color-blue-light: #BBD6FF;
+  --color-sky: #76ADDE;
+  --color-sky-light: #A6C6EF;
+  --color-gold: #EAC47D;
+  --color-gold-light: #D1B17B;
+  --color-green: #84D5B6;
 }
 
 body {
@@ -53,7 +77,7 @@ body {
 
 ::selection {
   background: var(--color-blue);
-  color: white;
+  color: var(--color-on-blue);
 }
 
 :focus-visible {
@@ -61,14 +85,16 @@ body {
   outline-offset: 2px;
 }
 
-a {
-  color: var(--color-blue);
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
+@layer base {
+  a {
+    color: var(--color-blue);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
 
-a:hover {
-  color: var(--color-blue-light);
+  a:hover {
+    color: var(--color-blue-light);
+  }
 }
 
 /* ============================================
@@ -148,7 +174,7 @@ a:hover {
 
 .card-hover:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 4px 12px rgb(25 45 72 / 7%);
   border-color: var(--color-blue) !important;
 }
 

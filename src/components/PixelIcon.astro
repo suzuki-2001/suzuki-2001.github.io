@@ -21,11 +21,11 @@ const icons = {
   target={type !== 'email' ? '_blank' : undefined}
   rel={type !== 'email' ? 'noopener noreferrer' : undefined}
   aria-label={label}
-  class="icon-link group inline-flex items-center justify-center w-10 h-10 rounded-full border border-border bg-white hover:bg-blue hover:border-blue transition-all duration-200"
+  class="icon-link group inline-flex items-center justify-center w-10 h-10 rounded-full border border-border bg-surface hover:bg-blue hover:border-blue transition-all duration-200"
 >
   <svg
     viewBox="0 0 24 24"
-    class="w-5 h-5 text-slate group-hover:text-white transition-colors"
+    class="w-5 h-5 text-slate group-hover:text-on-blue transition-colors"
     fill="none"
     stroke="currentColor"
     stroke-width="2"
@@ -38,6 +38,6 @@ const icons = {
 <style>
   .icon-link:hover {
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--color-blue) 20%, transparent);
   }
 </style>

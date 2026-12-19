@@ -6,7 +6,7 @@ type Props = Conference;
 const { title, type, location, date, upcoming, presentations } = Astro.props;
 ---
 
-<div class={`bg-white border rounded-lg p-5 card-hover ${upcoming ? 'border-green/40' : 'border-border'}`}>
+<div class={`bg-surface border rounded-lg p-5 card-hover ${upcoming ? 'border-green/40' : 'border-border'}`}>
   <div class="flex justify-between items-start gap-2 mb-1">
     <h3 class="text-navy font-medium text-sm leading-tight">{title}</h3>
     <span class={`text-xs font-medium whitespace-nowrap ${upcoming ? 'text-green' : 'text-blue'}`}>{date}</span>

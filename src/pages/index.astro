@@ -1,4 +1,5 @@
 ---
+import FoldSection from '../components/FoldSection.astro';
 import Layout from '../layouts/Layout.astro';
 import PixelAvatar from '../components/PixelAvatar.astro';
 import SectionTitle from '../components/SectionTitle.astro';
@@ -8,10 +9,13 @@ import ResearchCard from '../components/ResearchCard.astro';
 import ConferenceCard from '../components/ConferenceCard.astro';
 import { profile, links } from '../data/profile';
 import { researchAreas } from '../data/research';
-import { publications } from '../data/publications';
+import { ongoingProjects, publications } from '../data/publications';
 import { conferences } from '../data/conferences';
 import { awards } from '../data/awards';
 import { education, funding, computing, researchAssistant } from '../data/background';
+
+const publicationSummary = `${publications.length} papers · ${ongoingProjects.length} ongoing projects`;
+const years = [...new Set(conferences.map(conf => conf.date.slice(-4)))].sort().reverse();
 ---
 
 <Layout title={`${profile.name} | Researcher`} description={`${profile.title} at ${profile.university}`}>
@@ -31,7 +35,7 @@ import { education, funding, computing, researchAssistant } from '../data/backgr
       <p class="text-slate leading-relaxed text-sm">
         I am a Ph.D. student in Computer Science at the University of Tsukuba, supervised by Toshiyuki Amagasa at the <a
         href={links.kde} target="_blank" rel="noopener noreferrer" class="hover:underline">Knowledge and Data Engineering
-        Laboratory</a>, where I work on conformational sampling in deep learning models of protein structure. As an
+        Laboratory</a>, where I study how machine learning models learn, represent, and use biological information. As an
         undergraduate I studied under Tohru Ariizumi in the <a href={links.ariizumi} target="_blank" rel="noopener noreferrer"
         class="hover:underline">Ariizumi Laboratory</a>, developing non-destructive, high-throughput metabolite
         measurement for Micro-Tom tomato mutant populations, and under Naoya Fukuda for my master's, working on genomic
@@ -44,7 +48,7 @@ import { education, funding, computing, researchAssistant } from '../data/backgr
     <!-- Info Grid -->
     <div class="grid md:grid-cols-3 gap-4 mt-10">
       <!-- Education -->
-      <div class="bg-white border border-border rounded-lg p-5">
+      <div class="bg-surface border border-border rounded-lg p-5">
         <h3 class="text-xs font-semibold text-blue mb-3 tracking-wider uppercase">Education</h3>
         <div class="space-y-3">
           {education.map(edu => (
@@ -57,7 +61,7 @@ import { education, funding, computing, researchAssistant } from '../data/backgr
       </div>
 
       <!-- Funding & Computing -->
-      <div class="bg-white border border-border rounded-lg p-5">
+      <div class="bg-surface border border-border rounded-lg p-5">
         <h3 class="text-xs font-semibold text-blue mb-3 tracking-wider uppercase">Funding & Computing</h3>
         <div class="space-y-3">
           {funding.map(fund => (
@@ -84,7 +88,7 @@ import { education, funding, computing, researchAssistant } from '../data/backgr
       </div>
 
       <!-- Research Positions -->
-      <div class="bg-white border border-border rounded-lg p-5">
+      <div class="bg-surface border border-border rounded-lg p-5">
         <h3 class="text-xs font-semibold text-blue mb-3 tracking-wider uppercase">Research Assistant</h3>
         <div class="space-y-3">
           {researchAssistant.map(ra => (
@@ -100,27 +104,26 @@ import { education, funding, computing, researchAssistant } from '../data/backgr
   </section>
 
   <!-- Research Section -->
-  <section id="research" class="py-12 animate-on-scroll bg-base-alt">
-    <div class="max-w-4xl mx-auto px-6">
-      <SectionTitle>Research</SectionTitle>
+  <FoldSection id="research" title="Research" summary="Representation learning for molecular biology">
+    <p class="text-slate text-sm leading-relaxed max-w-3xl mb-6">
+      I study what models learn from genomic sequences and protein structures, how to interpret their internal
+      representations, and how to steer their predictions by modifying those representations.
+    </p>
 
-      <p class="text-slate text-sm leading-relaxed max-w-3xl -mt-4 mb-6">
-        My work sits on the internal representations of biological foundation models: what they
-        encode, and how they can be steered.
-      </p>
-
-      <div class="grid md:grid-cols-2 gap-4">
-        {researchAreas.map(area => (
-          <ResearchCard {...area} />
-        ))}
-      </div>
+    <div class="grid md:grid-cols-3 gap-4">
+      {researchAreas.map(area => (
+        <ResearchCard {...area} />
+      ))}
     </div>
-  </section>
+  </FoldSection>
 
   <!-- Publications Section -->
-  <section id="publications" class="max-w-4xl mx-auto px-6 py-12 animate-on-scroll">
-    <SectionTitle>Publications</SectionTitle>
-
+  <FoldSection id="publications" title="Publications" summary={publicationSummary}>
+    <div class="grid md:grid-cols-2 gap-4 mb-4">
+      {ongoingProjects.map(project => (
+        <PublicationCard {...project} type="ongoing" />
+      ))}
+    </div>
     <div class="space-y-4">
       {publications.map(pub => (
         <PublicationCard {...pub} />
@@ -132,32 +135,37 @@ import { education, funding, computing, researchAssistant } from '../data/backgr
         href={profile.orcid}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-block text-sm px-5 py-2 bg-white border border-blue/30 text-blue hover:bg-blue hover:text-white transition-colors rounded-full"
+        class="inline-block text-sm px-5 py-2 bg-surface border border-blue/30 text-blue hover:bg-blue hover:text-on-blue transition-colors rounded-full"
       >
         View on ORCID &rarr;
       </a>
     </div>
-  </section>
+  </FoldSection>
 
   <!-- Conferences Section -->
-  <section id="conferences" class="py-12 animate-on-scroll bg-base-alt">
-    <div class="max-w-4xl mx-auto px-6">
-      <SectionTitle>Conferences</SectionTitle>
-
-      <div class="grid sm:grid-cols-2 gap-4">
-        {conferences.map(conf => (
-          <ConferenceCard {...conf} />
-        ))}
+  <FoldSection id="conferences" title="Conferences" summary={`${conferences.length} meetings · ${years.at(-1)}–${years[0]}`}>
+    <div class="space-y-3">
+      {years.map((year, index) => {
+        const meetings = conferences.filter(conf => conf.date.endsWith(year));
+        return (
+          <details open={index === 0} class="border-t border-border">
+            <summary class="cursor-pointer py-3 text-sm font-semibold text-blue">
+              {year} <span class="ml-2 font-normal text-slate">({meetings.length})</span>
+            </summary>
+            <div class="grid sm:grid-cols-2 gap-4 pb-2">
+              {meetings.map(conf => <ConferenceCard {...conf} />)}
+            </div>
+          </details>
+        );
+      })}
     </div>
-  </section>
+  </FoldSection>
 
   <!-- Awards Section -->
-  <section id="awards" class="max-w-4xl mx-auto px-6 py-12 animate-on-scroll">
-    <SectionTitle>Awards</SectionTitle>
-
+  <FoldSection id="awards" title="Awards" summary={`${awards.length} distinctions · ${awards.at(-1)?.year}–${awards[0].year}`}>
     <div class="grid sm:grid-cols-2 gap-4">
       {awards.map(award => (
-        <div class={`bg-white border rounded-lg p-5 card-hover ${award.ongoing ? 'border-green/40' : 'border-border'}`}>
+        <div class={`bg-surface border rounded-lg p-5 card-hover ${award.ongoing ? 'border-green/40' : 'border-border'}`}>
           <div class="flex justify-between items-start gap-2 mb-1">
             <div class="flex items-center gap-2">
               <h3 class="text-navy font-medium text-sm">{award.title}</h3>
@@ -174,14 +182,14 @@ import { education, funding, computing, researchAssistant } from '../data/backgr
         </div>
       ))}
     </div>
-  </section>
+  </FoldSection>
 
   <!-- Contact Section -->
   <section id="contact" class="py-12 animate-on-scroll bg-base-alt">
     <div class="max-w-4xl mx-auto px-6">
       <SectionTitle>Contact</SectionTitle>
 
-      <div class="bg-white border border-border rounded-lg p-8 text-center shadow-sm">
+      <div class="bg-surface border border-border rounded-lg p-8 text-center shadow-sm">
         <p class="text-slate text-sm mb-5">
           Open for collaborations and research discussions
         </p>

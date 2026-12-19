@@ -1,12 +1,17 @@
 export const researchAreas = [
   {
-    title: "Generative Models for Biomolecules",
-    description: "Deep generative models of protein structure and sequence, and the problem of controlling what they produce: recovering the alternative conformations a confident single prediction hides, then carrying that control into design.",
-    keywords: ["Protein Structure Prediction", "Conformational Ensembles", "Inference-time Control", "Protein Design"]
+    title: "Representation Learning",
+    description: "I study how models learn to represent biological structure and function, from regulatory signals in plant genomes to interactions between amino acids in proteins.",
+    keywords: ["Genomic Language Models", "Protein Structure Prediction"]
   },
   {
     title: "Mechanistic Interpretability",
-    description: "The same models read from the inside: which features their representations encode, and how far those features correspond to biology we can already name. Reading them is what makes steering them deliberate.",
-    keywords: ["Genomic Language Models", "Sparse Autoencoders", "Feature Decomposition", "Representation Analysis"]
+    description: "I use sparse autoencoders to identify features in genomic language models and investigate how they relate to biological traits such as male sterility in plants.",
+    keywords: ["Sparse Autoencoders", "Feature Decomposition"]
+  },
+  {
+    title: "Representation Steering",
+    description: "I modify internal representations during inference to guide protein structure predictors toward alternative conformations of the same protein.",
+    keywords: ["Inference-time Intervention", "Conformational Sampling"]
   }
 ];

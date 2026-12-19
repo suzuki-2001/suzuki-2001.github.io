@@ -1,36 +1,32 @@
 ---
 interface Props {
   title: string;
-  authors: string;
-  venue: string;
+  description?: string;
+  authors?: string;
+  venue?: string;
   details?: string;
-  year: string;
+  year?: string;
   link?: string;
-  type?: 'paper' | 'preprint' | 'workshop';
+  type?: 'ongoing' | 'paper' | 'preprint' | 'workshop';
 }
 
-const { title, authors, venue, details, year, link, type = 'paper' } = Astro.props;
+const { title, description, authors, venue, details, year, link, type = 'paper' } = Astro.props;
 
 const typeColors = {
+  ongoing: 'bg-green/10 text-green',
   paper: 'bg-blue/10 text-blue',
   preprint: 'bg-gold/15 text-gold',
   workshop: 'bg-sky/10 text-sky'
 };
-
-const typeLabels = {
-  paper: 'PAPER',
-  preprint: 'PREPRINT',
-  workshop: 'WORKSHOP'
-};
 ---
 
-<article class="pub-card group bg-white border border-border rounded-lg p-5 card-hover">
+<article class="pub-card group bg-surface border border-border rounded-lg p-5 card-hover">
   <!-- Type badge and year -->
   <div class="flex items-center gap-2 mb-2">
     <span class={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${typeColors[type]}`}>
-      {typeLabels[type]}
+      {type.toUpperCase()}
     </span>
-    <span class="text-xs text-slate-light">{year}</span>
+    {year && <span class="text-xs text-slate-light">{year}</span>}
   </div>
 
   <!-- Title -->
@@ -46,11 +42,14 @@ const typeLabels = {
     </h3>
   )}
 
-  <!-- Authors -->
-  <p class="text-xs text-slate mb-1">{authors}</p>
+  {description && <p class="text-sm text-slate leading-relaxed">{description}</p>}
 
-  <!-- Venue -->
-  <p class="text-xs text-blue/70">
-    <span class="italic">{venue}</span>{details && <span>, {details}</span>}
-  </p>
+  <!-- Authors -->
+  {authors && <p class="text-xs text-slate mb-1">{authors}</p>}
+
+  {(venue || details) && (
+    <p class="text-xs text-blue">
+      {venue && <span class="italic">{venue}</span>}{venue && details && ', '}{details}
+    </p>
+  )}
 </article>
